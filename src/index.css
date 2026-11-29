@@ -1,0 +1,82 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #fafaff;
+    color: #1f1b2e;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+.app-canvas {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 138, 50, 0.14) 0%, transparent 34%),
+    radial-gradient(circle at 12% 88%, rgba(103, 58, 183, 0.12) 0%, transparent 38%),
+    linear-gradient(155deg, #fafaff 0%, #f4effd 55%, #eee7fa 100%);
+}
+
+.geo-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23673AB7' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M24 0v48M0 24h48'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23FF8A32' fill-opacity='0.08' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.sidebar-gradient {
+  background: linear-gradient(180deg, #39205f 0%, #2b1749 58%, #21103a 100%);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 240ms ease-out;
+}
+
+@keyframes drawEdge {
+  from {
+    stroke-dashoffset: 460;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-edge {
+  animation: drawEdge 480ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter {
+    animation: none;
+  }
+  .animate-draw-edge {
+    animation: none;
+    stroke-dashoffset: 0 !important;
+  }
+}
